@@ -44,24 +44,48 @@ namespace SiH_Uncensor
             SummerHeatUncensorPlugin.Logger.Log(LogLevel.Info, $"[SiH_Uncensor] Looking for replacements in: {_imagesPath} (Found {files.Length} files)");
         }
 
+        /// <summary>
+        /// Blends vanilla body specular/rim properties with a custom low-gloss curve based on GlossReductionStrength (0-100%).
+        /// Does nothing when set to 0% (default).
+        /// 設定値 GlossReductionStrength（0〜100%）に応じて、バニラの光沢・リムライトとカスタム低光沢カーブをブレンドする。
+        /// デフォルト（0%）のときは何も変更しない。
+        /// </summary>
         public static void ApplyBodyGloss(Material material, float slider01)
         {
+            int strengthPercent = SummerHeatUncensorPlugin.GlossReductionStrength != null
+                ? SummerHeatUncensorPlugin.GlossReductionStrength.Value
+                : 0;
+
+            // Keep vanilla behavior when strength is 0%.
+            // 強度が 0% のときはバニラ挙動のまま何もしない。
+            if (strengthPercent <= 0) return;
+
             if (!material || material.shader == null) return;
             if (material.shader.name != "Miconisomi/ASE_Miconisomi_VerColor_Body") return;
 
+            float strength = Mathf.Clamp01(strengthPercent / 100f);
             float t = Mathf.Clamp(slider01, 0f, 2f);
             float curve = Mathf.Pow(t, 1.6f);
 
-            float spe1 = Mathf.Lerp(1500f, 120f, curve);
-            float spe2 = Mathf.Lerp(65f, 3.5f, curve);
-            float rimAlpha = Mathf.Lerp(0.08f, 0.95f, curve);
+            float targetSpe1 = Mathf.Lerp(1500f, 120f, curve);
+            float targetSpe2 = Mathf.Lerp(65f, 3.5f, curve);
+            float targetRimAlpha = Mathf.Lerp(0.08f, 0.95f, curve);
 
             if (material.HasProperty("_Spe1"))
-                material.SetFloat("_Spe1", spe1);
+            {
+                float orig = material.GetFloat("_Spe1");
+                material.SetFloat("_Spe1", Mathf.Lerp(orig, targetSpe1, strength));
+            }
             if (material.HasProperty("_Spe2"))
-                material.SetFloat("_Spe2", spe2);
+            {
+                float orig = material.GetFloat("_Spe2");
+                material.SetFloat("_Spe2", Mathf.Lerp(orig, targetSpe2, strength));
+            }
             if (material.HasProperty("_RimAlpha"))
-                material.SetFloat("_RimAlpha", rimAlpha);
+            {
+                float orig = material.GetFloat("_RimAlpha");
+                material.SetFloat("_RimAlpha", Mathf.Lerp(orig, targetRimAlpha, strength));
+            }
         }
 
         public static void ReplaceMaterialsAndTextures(IEnumerable<Renderer> renderers, float glossSlider = 0f)
@@ -82,7 +106,8 @@ namespace SiH_Uncensor
         {
             if (!renderer) return;
 
-            // ★ sharedMaterials を維持しないとゲーム側の MatBodyList（ボディカラー・日焼け）と同期が切れる
+            // Use sharedMaterials so game-side body color and suntan lists stay synchronized.
+            // ゲーム側のボディカラーや日焼けリストとの同期を維持するため sharedMaterials を使用する。
             var materials = renderer.sharedMaterials;
             if (materials == null) return;
 
@@ -98,6 +123,8 @@ namespace SiH_Uncensor
                     shaderName = material.shader.name;
                 }
 
+                // Target Danmen, VerTex, and VerColor_Body (used for _ColorLayer skin overlays).
+                // Danmen、VerTex に加え、肌の _ColorLayer オーバーレイ用として VerColor_Body を対象に含める。
                 var validTarget = shaderName == "Miconisomi/Danmen" || 
                                   shaderName.StartsWith("Miconisomi/ASE_Miconisomi_VerTex") ||
                                   shaderName == "Miconisomi/ASE_Miconisomi_VerColor_Body";
@@ -118,6 +145,8 @@ namespace SiH_Uncensor
                     }
                 }
 
+                // Support replacing _ColorLayer (e.g., BD00_RGBA) on body materials.
+                // ボディマテリアルの _ColorLayer（BD00_RGBA 等）の差し替えに対応する。
                 if (material.HasProperty("_ColorLayer"))
                 {
                     var colorLayer = material.GetTexture("_ColorLayer");
@@ -142,6 +171,8 @@ namespace SiH_Uncensor
             _texLookup.TryGetValue(texName, out var replacement);
             if (!replacement)
             {
+                // Disable mipmaps (false) so fine details like veins remain sharp without blurring.
+                // 血管などの細かいディテールがボケ潰れしないようミップマップを無効（false）にする。
                 replacement = new Texture2D(2, 2, TextureFormat.RGBA32, false, false);
                 replacement.LoadImage(File.ReadAllBytes(filePath));
                 replacement.name = texName;
