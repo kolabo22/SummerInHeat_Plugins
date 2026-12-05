@@ -49,7 +49,7 @@ namespace SiH_Uncensor
                 foreach (var mgr in FindObjectsOfType<CustomDataInputCustomManager>())
                 {
                     if (mgr != null)
-                        mgr.UpdataBodySpecular();
+                        mgr.UpdataBodySpecular(mgr.BodySleGla);
                 }
             };
 
@@ -57,6 +57,7 @@ namespace SiH_Uncensor
 
             Harmony.CreateAndPatchAll(typeof(Hooks));
         }
+
 
         private static class Hooks
         {
