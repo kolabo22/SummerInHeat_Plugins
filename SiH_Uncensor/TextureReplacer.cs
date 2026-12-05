@@ -122,12 +122,14 @@ namespace SiH_Uncensor
                     shaderName = material.shader.name;
                 }
 
-                // Target Danmen, VerTex, VerColor_Body (used for _ColorLayer skin overlays), and tongue parts (FC_fcparts_2).
-                // Danmen、VerTex に加え、肌の _ColorLayer オーバーレイ用として VerColor_Body および舌パーツ（FC_fcparts_2）を対象に含める。
+                // Target Danmen, VerTex, VerColor_Body (used for _ColorLayer skin overlays), tongue (FC_fcparts_2), and lip (FC_lip_RGB).
+                // Danmen、VerTex に加え、肌の _ColorLayer オーバーレイ用として VerColor_Body、舌パーツ（FC_fcparts_2）、口紅パーツ（FC_lip_RGB）を対象に含める。
                 var validTarget = shaderName == "Miconisomi/Danmen" || 
                                   shaderName.StartsWith("Miconisomi/ASE_Miconisomi_VerTex") ||
                                   shaderName == "Miconisomi/ASE_Miconisomi_VerColor_Body" ||
-                                  (material.mainTexture != null && material.mainTexture.name == "FC_fcparts_2");
+                                  (material.mainTexture != null && (
+                                      material.mainTexture.name == "FC_fcparts_2" ||
+                                      material.mainTexture.name == "FC_lip_RGB"));
                 if (!validTarget) continue;
 
                 if (shaderName == "Miconisomi/ASE_Miconisomi_VerColor_Body")
