@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.Emit;
 using BepInEx;
+using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
@@ -21,6 +22,7 @@ namespace SiH_Uncensor
         private const string NoMosaicStr = "OFF";
 
         internal static new ManualLogSource Logger;
+        internal static ConfigEntry<int> GlossReductionStrength;
 
         private static bool _enableOnStart;
 
@@ -29,6 +31,27 @@ namespace SiH_Uncensor
             Logger = base.Logger;
 
             _enableOnStart = Config.Bind("General", "Enable uncensor on game start", true, "Change the 'Mosaic type' setting to OFF on every game start. Disable if you'd like to use a mosaic censor all the time.").Value;
+
+            // Default is 0% (disabled / vanilla behavior). Adjustable from 1% to 100% for custom gloss reduction.
+            // デフォルトは 0%（無効＝バニラ挙動）。1〜100% で艶抑制の強さをカスタマイズ可能。
+            GlossReductionStrength = Config.Bind(
+                "General",
+                "Body gloss reduction strength",
+                0,
+                new ConfigDescription(
+                    "Reduces harsh body gloss/specular highlights (0% = disabled / vanilla behavior, 100% = full custom gloss curve). / 肌の強い艶・ハイライトを抑えます（0% = 無効・バニラ挙動、100% = カスタム艶カーブ最大適用）。",
+                    new AcceptableValueRange<int>(0, 100)));
+
+            // Immediately reapply body specular settings when the config value changes at runtime.
+            // 設定値が実行時に変更された際、即座に身体のスペキュラ設定を再適用する。
+            GlossReductionStrength.SettingChanged += (sender, args) =>
+            {
+                foreach (var mgr in FindObjectsOfType<CustomDataInputCustomManager>())
+                {
+                    if (mgr != null)
+                        mgr.UpdataBodySpecular();
+                }
+            };
 
             TextureReplacer.ReloadReplacementImages(Info.Location);
 
@@ -83,7 +106,6 @@ namespace SiH_Uncensor
                 var renderer = ___RendeCheck ? (Renderer)__instance.GetComponent<SkinnedMeshRenderer>() : __instance.GetComponent<MeshRenderer>();
                 renderer.enabled = !isDecensor;
             }
-
             /// <summary>
             /// The actual mosaic disabling for girls happens here (for some reason heir controller uses a different way of handling it)
             /// </summary>
@@ -108,13 +130,16 @@ namespace SiH_Uncensor
                         renderer.sharedMaterials = ___AssetBundleSystem.GetMaterial(mpd.MatsNameList[ID].Mats);
                 }
 
+                // Apply texture replacements and optional gloss adjustments after materials are assigned.
+                // マテリアル割り当て完了後にテクスチャ差し替えとオプションの艶調整を適用する。
                 TextureReplacer.ReplaceMaterialsAndTextures(__instance.RootBone.GetComponentsInChildren<Renderer>(true), __instance.BodySleGla);
 
                 return false;
             }
 
             /// <summary>
-            /// 裸切り替え・衣装更新（UpdateMeshShow）の後にも太もも(SX00_01_leg)等へ確実に再適用する
+            /// Reapply textures and gloss settings after mesh visibility / outfit updates (e.g. leg parts like SX00_01_leg).
+            /// 裸切り替え・衣装更新（UpdateMeshShow）の後にも脚パーツ（SX00_01_leg 等）へ確実に再適用する。
             /// </summary>
             [HarmonyPostfix]
             [HarmonyWrapSafe]
@@ -128,7 +153,8 @@ namespace SiH_Uncensor
             }
 
             /// <summary>
-            /// 「肌の光沢スライダー」操作時（UpdataBodySpecular）に、低い艶をベースとしたカーブへ即時反映する
+            /// Apply custom gloss curve when the in-game body gloss slider (UpdataBodySpecular) is updated.
+            /// ゲーム内の「肌の光沢スライダー」操作時（UpdataBodySpecular）に、カスタム光沢カーブを反映する。
             /// </summary>
             [HarmonyPostfix]
             [HarmonyWrapSafe]
