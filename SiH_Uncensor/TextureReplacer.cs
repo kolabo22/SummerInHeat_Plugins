@@ -87,7 +87,6 @@ namespace SiH_Uncensor
                 material.SetFloat("_RimAlpha", Mathf.Lerp(orig, targetRimAlpha, strength));
             }
         }
-
         public static void ReplaceMaterialsAndTextures(IEnumerable<Renderer> renderers, float glossSlider = 0f)
         {
             int hitsShd = 0, hitsTex = 0, count = 0;
@@ -123,11 +122,12 @@ namespace SiH_Uncensor
                     shaderName = material.shader.name;
                 }
 
-                // Target Danmen, VerTex, and VerColor_Body (used for _ColorLayer skin overlays).
-                // Danmen、VerTex に加え、肌の _ColorLayer オーバーレイ用として VerColor_Body を対象に含める。
+                // Target Danmen, VerTex, VerColor_Body (used for _ColorLayer skin overlays), and tongue parts (FC_fcparts_2).
+                // Danmen、VerTex に加え、肌の _ColorLayer オーバーレイ用として VerColor_Body および舌パーツ（FC_fcparts_2）を対象に含める。
                 var validTarget = shaderName == "Miconisomi/Danmen" || 
                                   shaderName.StartsWith("Miconisomi/ASE_Miconisomi_VerTex") ||
-                                  shaderName == "Miconisomi/ASE_Miconisomi_VerColor_Body";
+                                  shaderName == "Miconisomi/ASE_Miconisomi_VerColor_Body" ||
+                                  (material.mainTexture != null && material.mainTexture.name == "FC_fcparts_2");
                 if (!validTarget) continue;
 
                 if (shaderName == "Miconisomi/ASE_Miconisomi_VerColor_Body")
