@@ -44,7 +44,7 @@ FC_lip_RGB.png
 	• プラグイン設定の Body gloss reduction strength（0＝無効・初期値、100＝最大効果）で、ゲーム内の「肌の光沢スライダー」と連動して艶を抑えます。
 • Additional Realistic Textures / リアル版テクスチャの配布場所:
 	• Realistic versions of PenisPussy.png, sectional.png, and related UV textures can be found on http://uppervolta-3d.net/ under "3D(エロ)ゲームうぷろだ" > "その他の3D(エロ)ゲーム関連うぷろだ" by searching for [夏サカ] (direct file links are prohibited by the uploader).
-		• My uploaded realistic texture pack: up3d-games0064.zip (28.54 MB / textures only)
+		• My uploaded realistic texture pack: up3d-games0065.zip (28.43 MB / textures only)
 	• PenisPussy.png や sectional.png のリアルバージョン等のUVテクスチャは、http://uppervolta-3d.net/ の 「3D(エロ)ゲームうぷろだ」内にある「その他の3D(エロ)ゲーム関連うぷろだ」 にて [夏サカ] で検索して探してください（※アップローダーの規約で直リンクが禁止されているためトップページを記載しています）。
-		• 私がアップロードしたリアル版テクスチャ: up3d-games0064.zip（28.54 MB / テクスチャのみ）
+		• 私がアップロードしたリアル版テクスチャ: up3d-games0065.zip（28.43 MB / テクスチャのみ）
 
