@@ -43,10 +43,11 @@ FC_lip_RGB.png
 	• Configurable via Body gloss reduction strength (0 = OFF / default, 100 = max reduction) in the plugin settings, working alongside the in-game Body Gloss slider.
 	• プラグイン設定の Body gloss reduction strength（0＝無効・初期値、100＝最大効果）で、ゲーム内の「肌の光沢スライダー」と連動して艶を抑えます。
 • Additional Realistic Textures / リアル版テクスチャの配布場所:
-	• Realistic versions of PenisPussy.png, sectional.png, and related UV textures can be found on http://uppervolta-3d.net/ under "3D(エロ)ゲームうぷろだ" > "その他の3D(エロ)ゲーム関連うぷろだ" by searching for [夏サカ] (direct file links are prohibited by the uploader).
+	• Realistic versions of PenisPussy.png, sectional.png, and related UV textures can be found on http://uppervolta-3d.net/ under "3D(エロ)ゲームうぷろだ" > 
+	"その他の3D(エロ)ゲーム関連うぷろだ" by searching for [夏サカ] (direct file links are prohibited by the uploader).
 		• My uploaded realistic texture pack: up3d-games0065.zip (28.43 MB / textures only)
 	　　　I have also posted a Mega link in the "SIH Mods" section under "Other H Games" on the Koikatsu! Discord server.
-	
-	• PenisPussy.png や sectional.png のリアルバージョン等のUVテクスチャは、http://uppervolta-3d.net/ の 「3D(エロ)ゲームうぷろだ」内にある「その他の3D(エロ)ゲーム関連うぷろだ」 にて [夏サカ] で検索して探してください（※アップローダーの規約で直リンクが禁止されているためトップページを記載しています）。
+	• PenisPussy.png や sectional.png のリアルバージョン等のUVテクスチャは、http://uppervolta-3d.net/ の 「3D(エロ)ゲームうぷろだ」内にある「その他の3D(エロ)ゲーム関連うぷろだ
+	にて [夏サカ] で検索して探してください（※アップローダーの規約で直リンクが禁止されているためトップページを記載しています）。
 		• 私がアップロードしたリアル版テクスチャ: up3d-games0065.zip（28.43 MB / テクスチャのみ）
 　　　　　discordのkoikatsu!サーバーのOther H Games内、summer-in-heatのSIH Modsにもmegaのリンク先を張っています。
